@@ -1,15 +1,10 @@
 # GlowingFederal: Are you perhaps mad?
 
-I'm a Minecraft systems engineer working on gameplay, performance, and server infrastructure. I build and rework the systems behind movement, combat, rendering, multiplayer gamemodes, world editing, and server administration.
+I make Minecraft mods. Mostly for 1.7.10, because apparently I enjoy making things work on versions they were never supposed to work on.
 
-Legacy Minecraft—especially 1.7.10—is a major part of my work. I revive and modernize older mods, rebuild their internals where needed, and integrate new features into heavily modded clients and servers. My work also extends across Forge and NeoForge, with several projects spanning Minecraft 1.6.4 through 1.21.11.
+Most of my work involves rewriting old systems, fixing other people's bugs, optimizing things that have no business running as badly as they do, and bringing modern features to legacy Minecraft. Occasionally I make something from scratch.
 
-My focus is on:
-
-- **Gameplay systems:** movement, combat, cameras, weapons, factions, and multiplayer gamemodes.
-- **Performance and diagnostics:** profiling, rendering, startup, world generation, and large world-editing operations.
-- **Server infrastructure:** administration tools, entity management, client integrity, and modpack verification.
-- **Compatibility and modernization:** preserving intended behavior while replacing outdated internals and adapting projects to each supported runtime.
+I work primarily with Forge 1.7.10 and 1.12.2, but my projects extend from 1.6.4 to 1.21.11.
 
 <a href="https://www.youtube.com/watch?v=kskS9EQElaU">
   <img src="./assets/Disclaimer.png" alt="Disclaimer">
@@ -17,47 +12,74 @@ My focus is on:
 
 # Major Projects
 
-## Combatives
+## [Universal Adaptive Backporter (UAB)](https://github.com/RagexPrince683/UniversalAdaptiveBackporter)
 
-Modern movement, combat, and camera overhaul for Minecraft Forge 1.7.10. Adds synchronized crawling and swimming, leaning, advanced first-person camera behavior, improved aiming integration, and compatibility systems for heavily modded clients and servers.
+Backports Minecraft 1.8–1.21.11 content to 1.7.10 and 1.12.2.
 
-## HandmadeGuns Overdrive
+Not just blocks and items. Biomes, mobs, structures, world generation, mechanics, and the supporting systems needed to make them actually work on older versions.
 
-Modernized continuation of HandmadeGuns/GvCEX for Minecraft 1.7.10. Includes major bug fixes, performance improvements, expanded weapon behavior, bundled content support, improved multiplayer compatibility, and native Blockbench model and animation loading for modern-style firearm content.
+Includes extensive mod compatibility, configurable features, survival integration, and adaptations for legacy engines that were never designed to support most of this stuff.
 
-## Xenofactions
+## [Distant Horizons: Java 8 Edition](https://github.com/GlowingFederal/DistanceHorizionsMewwingEdition)
 
-Multiplayer combat and gamemode framework designed for large modded servers. Provides faction and territory systems alongside configurable TDM, Bomb/Defusal, Deathmatch, and FFA modes with teams, kits, economies, map rotation, voting, and server administration tools.
+A fork of Distant Horizons bringing native LOD rendering to Java 8 Minecraft without lwjgl3ify.
 
-## NEI Resources
+Works with Angelica on 1.7.10. Includes work on terrain generation, transparent foliage, grass and flowers, LOD meshing, terrain transitions, biome coloring, rendering optimizations, and compatibility with legacy mods.
 
-Extends Not Enough Items with additional resource information, including ore generation, mob drops, dungeon and structure loot, and other world-resource data.
+## [MCHeli Overdrive](https://github.com/RagexPrince683/MCH-mocmaster)
 
-## AntiSkidAC
+What started as an overhaul of MCHeli has turned into an increasingly ridiculous rewrite and expansion of nearly everything the original mod did.
 
-Client integrity and modpack verification framework for Forge and NeoForge servers. Verifies approved mod files and managed resources, enforces required and prohibited mod policies, and detects known unauthorized client modifications.
+It's effectively a combined-arms warfare framework at this point, with extensive rewrites to fixed-wing and helicopter flight physics, vehicle damage, ballistics, guided weapons, targeting, radar, electronic warfare, and countermeasure systems. It expands into naval combat with functional aircraft carriers, walkable moving ships, submarines, and aircraft launch systems, alongside industrial manufacturing, metallurgy, logistics, fuel management, and survival progression. There's also extensive work on rendering, HUDs, cameras, multiplayer synchronization, long-range combat, Distant Horizons integration, and compatibility with mods like HBM Nuclear Tech and Xenofactions. With hundreds of vehicle configurations, massive weapon libraries, and systems covering everything from infantry equipment to strategic bombers and nuclear warfare, calling it a vehicle mod doesn't really cover what the fuck this thing has become.
 
-## WorldEdit Overdrive
+## [Combatives](https://github.com/GlowingFederal/Combatives)
 
-Performance-focused enhancements for legacy WorldEdit, including deferred and accelerated paste execution designed to reduce server-thread stalls during large operations.
+Movement and combat overhaul for Forge 1.7.10.
 
-## Legacy Profiler
+Server-authoritative crawling and swimming, synchronized hitboxes, leaning, camera improvements, weapon integration, and compatibility with other player-rendering systems. Supports HandmadeGunsOverdrive and Flans (for you peasants).
 
-Profiling and diagnostics tools for Minecraft Forge 1.7.10, focused on identifying expensive server operations, world generation, and mod performance bottlenecks.
+Basically fixing and extending Minecraft's movement without making multiplayer synchronization completely miserable.
 
-## Combat Utils
+## [HandmadeGuns Overdrive](https://github.com/RagexPrince683/GvCEXOverdrive-HandMadeGunsOverdrive)
 
-PvP utility and moderation mod providing detection and handling for combat logging, F3+A abuse, and related multiplayer exploits.
+An overhaul of HandmadeGuns/GvCEX for 1.7.10.
 
-## ClearLag
+Weapon mechanics, recoil, animations, multiplayer fixes, performance improvements, and native Blockbench model and animation support. Includes modern animation layering, weapon inspection, per-shell reloading, and other systems for making firearms that aren't stuck in 2014.
 
-Server administration mod for Forge and NeoForge with scheduled item and mob cleanup, configurable countdowns, live configuration, and mob spawn prevention.
+## [Xenofactions](https://github.com/RagexPrince683/xenofactions)
 
-## Spawn N' Warps
+A multiplayer faction, warfare, and gamemode framework for modded servers.
 
-Server-side spawn placement and named warps across legacy and modern Minecraft, with persistent configuration and native Forge and NeoForge implementations.
+Territory and claim systems, diplomacy, economies, faction warfare, radar and defense systems, alongside TDM, Bomb/Defusal, Deathmatch, FFA, teams, kits, map rotation, voting, and administration tools.
+
+## [AntiSkidAC](https://github.com/GlowingFederal/AntiSkidAC)
+
+A client integrity and modpack verification system for Forge and NeoForge.
+
+Uses mod manifests, file verification, runtime checks, and challenge-response validation to detect modified or unauthorized clients. Supports configurable enforcement and modpack policies.
+
+## [WorldEdit Overdrive](https://github.com/GlowingFederal/WorldEdit-Overdrive)
+
+Optimizations and reworked execution for legacy WorldEdit, particularly large edits and pastes that would otherwise stall the server thread.
+
+## [Legacy Profiler](https://github.com/GlowingFederal/LegacyProfiler)
+
+Profiling and diagnostics for Forge 1.7.10. Built to find out which mods and systems are responsible for destroying server performance.
+
+# Other Projects
+
+Smaller mods, utilities, backports, and other stuff I've worked on:
+
+- **[Lost Cities Reanimated](https://github.com/GlowingFederal/LostCitiesReanimated)** — Bringing newer Lost Cities generation and features to 1.7.10 and 1.12.2.
+- **[Farmer's Delight: Classic Edition](https://github.com/GlowingFederal/FarmersDelight-Legacy)** — Farmer's Delight for 1.7.10 and 1.12.2, alongside [Brewin' & Chewin'](https://github.com/GlowingFederal/BrewinAndChewinLegacy), [Corn Delight](https://github.com/GlowingFederal/Corn-Delight-Legacy), [Ocean's Delight](https://github.com/GlowingFederal/Oceans-Delight-Legacy), and [End's Delight](https://github.com/GlowingFederal/End-s-Delight).
+- **[YUNG's Better Caves Legacy](https://github.com/GlowingFederal/YUNGs-Legacy)** — Backports for older Minecraft versions.
+- **[NEI Resources](https://github.com/GlowingFederal/NEI-Resources)** — Ore generation, mob drops, dungeon loot, and other resource information for NEI.
+- **[Combat Utils](https://github.com/GlowingFederal/CombatUtilties)** — Combat logging, F3+A abuse, and multiplayer exploit handling.
+- **[ClearLag](https://github.com/GlowingFederal/Clearlag)** — Entity cleanup, spawn management, and server administration.
+- **[Spawn N' Warps](https://github.com/GlowingFederal/Swag-Warps)** — Spawn and warp management across Forge and NeoForge.
 
 # Links
 
+- [GitHub](https://github.com/GlowingFederal)
 - [CurseForge](https://www.curseforge.com/members/hiddenmerit/projects)
 - [Modrinth](https://modrinth.com/user/GlowingFederal)
