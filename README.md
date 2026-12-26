@@ -6,7 +6,7 @@ Most of my work involves rewriting old systems, fixing other people's bugs, opti
 
 I work primarily with Forge 1.7.10 and 1.12.2, but my projects extend from 1.6.4 to 1.21.11.
 
-<a href=https://www.youtube.com/watch?v=KNCdBC8Ak0w">
+<a href="https://www.youtube.com/watch?v=KNCdBC8Ak0w">
   <img src="./assets/Disclaimer.png" alt="Disclaimer">
 </a>
 
